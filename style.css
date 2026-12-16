@@ -1,0 +1,65 @@
+:root{--arancio:#ffcb85;--grigio:#c4c4c4;--scuro:#555;--bordo:#1a1a1a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#fff;color:#000;line-height:1.3}
+img{display:block;max-width:100%}
+
+/* barra di navigazione */
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:22px;height:65px;padding:0 24px;background:var(--grigio);border-bottom:3px solid var(--bordo)}
+.nav a{color:#000;text-decoration:none;font-weight:700;font-size:clamp(15px,1.6vw,20px)}
+.nav a:first-of-type{margin-left:36px}
+.nav a:hover{text-decoration:underline}
+.burger{display:flex;flex-direction:column;gap:7px;width:34px;background:none;border:0;cursor:pointer}
+.burger span{display:block;height:4px;background:#000;border-radius:2px}
+.burger span:nth-child(2){width:100%}
+
+.titolo{font-weight:400;text-align:center;font-size:clamp(36px,6.4vw,92px);letter-spacing:.01em;padding:clamp(40px,6vw,90px) 16px;line-height:1}
+.full{width:100%}
+
+.tratteggio{border:0;height:4px;margin:0;background:repeating-linear-gradient(90deg,#000 0 28px,transparent 28px 36px)}
+
+/* sezioni su sfondo arancio */
+.riga,.edizione,.spazio{background:var(--arancio)}
+.riga{display:flex;align-items:center}
+.bio{padding:3% 0}
+.bio img{width:38.5%;flex:none}
+.bio .testo{padding:0 8% 0 6.4%;font-size:clamp(11px,1.15vw,16px);line-height:1.2}
+.testo p+p{margin-top:1.6em}
+
+.edizione{display:flex;align-items:stretch}
+.colonna-sx{flex:0 0 54.2%;display:flex;flex-direction:column;justify-content:space-between;padding:8% 3% 4% 2.4%;font-size:clamp(11px,1.5vw,21px);line-height:1.2}
+.blocco p+p{margin-top:1.1em}
+.blocco+.blocco{margin-top:12%}
+.colonna-dx{flex:1;background:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:3% 0 4%}
+.barone{width:66%;margin:0 auto;box-shadow:4px 6px 10px rgba(0,0,0,.25)}
+.processo{width:100%;margin-top:12%}
+
+.citazione{align-items:stretch;background:#000}
+.citazione{background:var(--arancio)}
+.citazione img{width:51%;flex:none;object-fit:cover}
+.citazione blockquote{padding:0 6% 0 3%;color:#fff;font-style:italic;font-weight:700;font-size:clamp(16px,2.6vw,38px);line-height:1.2;align-self:center;text-shadow:0 1px 0 rgba(0,0,0,.05)}
+.citazione blockquote{margin-top:0}
+.spazio{height:clamp(80px,19vw,270px)}
+
+/* piè di pagina */
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;background:var(--scuro);color:#fff;padding:clamp(30px,4.6vw,66px) 3.6% 0}
+footer ul{list-style:none}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer ul:first-child{padding-bottom:clamp(14px,2vw,28px)}
+footer ul:first-child li{font-weight:700;font-size:clamp(11px,1.15vw,16px);margin-bottom:clamp(14px,2.3vw,34px)}
+.social li{margin-bottom:clamp(8px,1.6vw,24px)}
+.social a{display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);font-size:clamp(14px,2.9vw,40px);white-space:nowrap}
+.social svg{width:clamp(26px,4.1vw,58px);flex:none}
+
+@media (max-width:640px){
+  .nav{gap:14px;padding:0 14px}.nav a:first-of-type{margin-left:8px}
+  .bio,.citazione,.edizione{flex-direction:column}
+  .bio img,.citazione img{width:100%}
+  .bio .testo{padding:24px 18px;font-size:14px}
+  .colonna-sx{flex:none;padding:28px 18px;font-size:15px}
+  .blocco+.blocco{margin-top:28px}
+  .colonna-dx{padding:24px 0}.barone{width:60%}
+  .citazione blockquote{padding:24px 18px;font-size:22px}
+  footer{flex-direction:column;align-items:flex-start}
+}
